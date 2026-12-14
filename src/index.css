@@ -1,0 +1,491 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=League+Spartan:wght@500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "League Spartan", "Arial", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+  background: #0c0e0e;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: -0.25rem;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 250ms ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.project-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 300ms ease,
+    border-radius 300ms ease;
+}
+
+.project-card:hover {
+  transform: translateY(-0.35rem);
+  border-radius: 0.25rem;
+}
+
+.work-status-light {
+  display: block;
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+.work-status-led {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+}
+
+.work-status-led-current {
+  background: #007a33;
+  box-shadow:
+    0 0 0 0.25rem rgb(0 122 51 / 0.15),
+    0 0 0.4rem rgb(0 122 51 / 0.18);
+}
+
+.work-status-led-previous {
+  background: #f15a24;
+  box-shadow:
+    0 0 0 0.25rem rgb(241 90 36 / 0.15),
+    0 0 0.4rem rgb(241 90 36 / 0.18);
+}
+
+@media (min-width: 768px) and (min-height: 720px) {
+  .work-single-row {
+    height: calc(100dvh - 12.75rem);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .work-single-row .work-page-inner {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+  }
+
+  .work-single-row .work-page-heading {
+    flex: none;
+  }
+
+  .work-single-row .work-project-grid {
+    min-height: 0;
+    flex: 1;
+  }
+
+  .work-single-row .work-project-card {
+    height: 100%;
+    min-height: 0;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 760px) {
+  .about-page {
+    display: flex;
+    height: calc(100dvh - 12.75rem);
+    min-height: 0;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .about-page .about-profile {
+    padding: 1rem;
+  }
+
+  .about-page .about-label {
+    margin-bottom: 1rem;
+  }
+
+  .about-page .about-passions {
+    margin-top: 1rem;
+  }
+
+  .about-page .passion-route {
+    margin-top: 1rem;
+  }
+
+  .work-resume-fitted {
+    height: calc(100dvh - 12.75rem);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .work-resume-fitted .work-page-inner {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+  }
+
+  .work-resume-fitted .work-page-heading {
+    flex: none;
+  }
+
+  .work-resume-fitted .work-resume-list {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .work-resume-fitted .work-resume-entry {
+    min-height: 0;
+    flex: 1;
+    padding-top: 20px;
+    padding-bottom: 10px;
+  }
+
+  .work-resume-fitted .work-resume-entry > span {
+    top: 2.0625rem;
+  }
+
+  .work-resume-fitted .work-resume-contact {
+    margin-top: 0.75rem;
+    flex: none;
+  }
+}
+
+.page-route {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  padding: 0;
+  color: #f5f1e8;
+  background: transparent;
+}
+
+.route-track {
+  position: relative;
+}
+
+.route-track::before {
+  position: absolute;
+  top: 0.725rem;
+  right: 2.25rem;
+  left: 2.25rem;
+  z-index: 0;
+  height: 0.3rem;
+  content: "";
+  background: linear-gradient(
+    to right,
+    #ffcc33 0%,
+    #007a33 33.33%,
+    #1e99d5 66.66%,
+    #a21a68 100%
+  );
+}
+
+.route-stop {
+  --stop-color: #ffcc33;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 4.5rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.route-dot {
+  display: flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 0.3rem solid var(--stop-color);
+  border-radius: 9999px;
+  background: #0c0e0e;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #f5f1e8;
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease;
+}
+
+.route-dot-active {
+  width: 2.3rem;
+  height: 2.3rem;
+  margin-top: -0.275rem;
+  color: #f5f1e8;
+  background: #0c0e0e;
+  border-color: #f5f1e8;
+  box-shadow: 0 0 0 0.3rem var(--stop-color);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.route-dot-passed:not(.route-dot-active) {
+  border-color: var(--stop-color);
+  color: #f5f1e8;
+}
+
+.route-stop:hover .route-dot:not(.route-dot-active) {
+  border-color: #f5f1e8;
+  transform: scale(1.08);
+}
+
+.route-label {
+  font-family: "League Spartan", "Arial", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 639px) {
+  .route-track::before {
+    right: 1rem;
+    left: 1rem;
+  }
+
+  .route-stop {
+    min-width: 0;
+  }
+
+  .route-label {
+    font-size: 0.52rem;
+  }
+}
+
+.home-grid {
+  position: relative;
+  isolation: isolate;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+}
+
+.home-grid::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background-image: url("./assets/ttc-route-lines.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: min(78rem, 115vw) auto;
+  opacity: 0.28;
+}
+
+.home-grid > * {
+  position: relative;
+  z-index: 1;
+}
+
+.transit-canvas {
+  position: relative;
+  background-color: #0c0e0e;
+  background-image:
+    radial-gradient(circle at 15% 25%, rgb(255 204 51 / 0.045), transparent 24rem),
+    radial-gradient(circle at 85% 70%, rgb(0 122 51 / 0.04), transparent 28rem);
+}
+
+.passion-route {
+  position: relative;
+}
+
+.passion-route::before {
+  position: absolute;
+  top: 0.55rem;
+  right: 0;
+  left: 0;
+  height: 0.25rem;
+  content: "";
+  background: #007a33;
+}
+
+.passion-stop {
+  position: relative;
+  z-index: 1;
+}
+
+.passion-stop span {
+  display: block;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 0.25rem solid #007a33;
+  border-radius: 9999px;
+  background: #0c0e0e;
+}
+
+.passion-stop p {
+  margin-top: 0.85rem;
+  font-family: "League Spartan", "Arial", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.journal-row {
+  transition: color 200ms ease;
+}
+
+.journal-row:hover {
+  color: #f5f1e8;
+}
+
+.route-divider {
+  --route-color: #ffcc33;
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  padding: 2.5rem 0 3.5rem;
+}
+
+.route-divider::before {
+  position: absolute;
+  top: 3rem;
+  right: 0;
+  left: 0;
+  height: 0.3rem;
+  content: "";
+  background: var(--route-color);
+}
+
+.route-fact {
+  position: relative;
+  z-index: 1;
+  padding-top: 2.25rem;
+}
+
+.route-fact-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 0.28rem solid var(--route-color);
+  border-radius: 9999px;
+  background: #0c0e0e;
+}
+
+.journal-content {
+  font-size: 1.125rem;
+  line-height: 1.85;
+  color: rgb(245 241 232 / 0.78);
+}
+
+.journal-content > * + * {
+  margin-top: 2rem;
+}
+
+.journal-content figure {
+  margin-top: 2.75rem;
+  margin-bottom: 2.75rem;
+}
+
+.journal-content img {
+  width: 100%;
+  max-height: 38rem;
+  object-fit: cover;
+  background: #111414;
+}
+
+.journal-content figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: rgb(245 241 232 / 0.4);
+}
+
+@media (min-width: 768px) {
+  .route-divider {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .passion-route::before {
+    top: 0.55rem;
+    bottom: 0.5rem;
+    left: 0.55rem;
+    width: 0.25rem;
+    height: auto;
+  }
+
+  .passion-stop {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .passion-stop p {
+    margin-top: 0;
+  }
+
+  .route-divider::before {
+    top: 0;
+    bottom: 1rem;
+    left: 0.5rem;
+    width: 0.25rem;
+    height: auto;
+  }
+
+  .route-fact {
+    padding-top: 0;
+    padding-left: 2.75rem;
+  }
+
+  .route-fact-dot {
+    top: 0.15rem;
+  }
+
+  .journal-content {
+    font-size: 1.05rem;
+  }
+}
