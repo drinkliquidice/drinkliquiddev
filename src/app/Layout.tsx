@@ -98,7 +98,7 @@ function Footer() {
           <a className="nav-link" href="mailto:chloe@drinkliquidice.dev">
             Email
           </a>
-          <a className="nav-link" href="www.linkedin.com/in/chlozhao">
+          <a className="nav-link" href="https://www.linkedin.com/in/chlozhao/">
             LinkedIn
           </a>
           <a className="nav-link" href="https://github.com/drinkliquidice">
